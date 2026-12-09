@@ -1,0 +1,64 @@
+# Pings IndexNow for numble.game pages whose live content changed since the last successful ping.
+# numble.game is a Replit deployment (no Git push to trigger on), so this runs every 6 hours and can be
+# started right after a publish: gh workflow run indexnow.yml -R Right-Stacking5441/numble-seo
+# The key file is public by design: https://numble.game/9284186fb5e7b180c1fb5b5a13b5aa3d.txt
+name: IndexNow ping (numble.game)
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Ping every URL in the sitemap even if unchanged
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ping IndexNow for changed pages
+        env:
+          HOST: numble.game
+          KEY: 9284186fb5e7b180c1fb5b5a13b5aa3d
+          ALL: ${{ inputs.all }}
+        run: |
+          set -euo pipefail
+          curl -fsS "https://$HOST/$KEY.txt" | grep -qx "$KEY" || { echo "IndexNow key file is not live yet"; exit 1; }
+          curl -fsS "https://$HOST/sitemap.xml" -o sitemap.xml
+          { grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//'; echo "https://$HOST/sitemap.xml"; } | sort -u > urls_all.txt
+          : > new_state.txt
+          while read -r u; do
+            h="$(curl -fsS "$u" | sha256sum | cut -c1-16)"
+            echo "$u $h" >> new_state.txt
+          done < urls_all.txt
+          if [ "$ALL" = "true" ]; then
+            cut -d' ' -f1 new_state.txt > urls.txt
+          else
+            grep -Fvx -f state.txt new_state.txt | cut -d' ' -f1 > urls.txt || true
+          fi
+          n="$(wc -l < urls.txt)"
+          echo "URLs to ping: $n"
+          if [ "$n" -eq 0 ]; then echo "Nothing changed"; exit 0; fi
+          jq -Rn --arg host "$HOST" --arg key "$KEY" \
+            '{host:$host, key:$key, keyLocation:("https://"+$host+"/"+$key+".txt"), urlList:[inputs]}' < urls.txt > payload.json
+          code="$(curl -sS -o resp.txt -w '%{http_code}' -X POST 'https://api.indexnow.org/indexnow' \
+            -H 'Content-Type: application/json; charset=utf-8' --data @payload.json)"
+          echo "IndexNow response: HTTP $code"; cat resp.txt || true
+          case "$code" in 200|202) ;; *) exit 1 ;; esac
+          cp new_state.txt state.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.txt
+          git commit -m "Record IndexNow ping state" || true
+          git push

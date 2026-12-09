@@ -1,0 +1,459 @@
+diff --git a/artifacts/numble/index.html b/artifacts/numble/index.html
+index 6e3d118..617cc7a 100644
+--- a/artifacts/numble/index.html
++++ b/artifacts/numble/index.html
+@@ -63,12 +63,76 @@
+     <script type="application/ld+json">
+ {
+   "@context": "https://schema.org",
+-  "@type": "WebApplication",
+-  "name": "Numble",
+-  "url": "https://numble.game",
+-  "applicationCategory": "GameApplication",
+-  "operatingSystem": "Any",
+-  "description": "A free daily number puzzle. Guess a secret four-digit code in five tries. A new code arrives at midnight, your local time."
++  "@graph": [
++    {
++      "@type": "Organization",
++      "@id": "https://numble.game/#organization",
++      "name": "Numble",
++      "url": "https://numble.game/",
++      "logo": {
++        "@type": "ImageObject",
++        "url": "https://numble.game/icon-512.png",
++        "contentUrl": "https://numble.game/icon-512.png",
++        "width": 512,
++        "height": 512,
++        "caption": "Numble logo"
++      }
++    },
++    {
++      "@type": "WebSite",
++      "@id": "https://numble.game/#website",
++      "name": "Numble",
++      "alternateName": "numble.game",
++      "url": "https://numble.game/",
++      "inLanguage": "en",
++      "publisher": {
++        "@id": "https://numble.game/#organization"
++      }
++    },
++    {
++      "@type": "WebPage",
++      "@id": "https://numble.game/#webpage",
++      "url": "https://numble.game/",
++      "name": "Numble | Daily Number Game",
++      "isPartOf": {
++        "@id": "https://numble.game/#website"
++      },
++      "inLanguage": "en",
++      "primaryImageOfPage": {
++        "@id": "https://numble.game/#primaryimage"
++      },
++      "image": {
++        "@id": "https://numble.game/#primaryimage"
++      }
++    },
++    {
++      "@type": "ImageObject",
++      "@id": "https://numble.game/#primaryimage",
++      "url": "https://numble.game/opengraph.jpg",
++      "contentUrl": "https://numble.game/opengraph.jpg",
++      "width": 1200,
++      "height": 630,
++      "caption": "The Numble board: four columns and five rows",
++      "creator": {
++        "@type": "Organization",
++        "name": "Hurrell Capital"
++      },
++      "creditText": "Hurrell Capital",
++      "copyrightNotice": "© Hurrell Capital"
++    },
++    {
++      "@type": "WebApplication",
++      "@id": "https://numble.game/#webapp",
++      "name": "Numble",
++      "url": "https://numble.game/",
++      "isPartOf": {
++        "@id": "https://numble.game/#website"
++      },
++      "applicationCategory": "GameApplication",
++      "operatingSystem": "Any",
++      "description": "A free daily number puzzle. Guess a secret four-digit code in five tries. A new code arrives at midnight, your local time."
++    }
++  ]
+ }
+     </script>
+     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+diff --git a/artifacts/numble/public/9284186fb5e7b180c1fb5b5a13b5aa3d.txt b/artifacts/numble/public/9284186fb5e7b180c1fb5b5a13b5aa3d.txt
+new file mode 100644
+index 0000000..706307e
+--- /dev/null
++++ b/artifacts/numble/public/9284186fb5e7b180c1fb5b5a13b5aa3d.txt
+@@ -0,0 +1 @@
++9284186fb5e7b180c1fb5b5a13b5aa3d
+\ No newline at end of file
+diff --git a/artifacts/numble/public/privacy/index.html b/artifacts/numble/public/privacy/index.html
+index 211c5df..aabd8d6 100644
+--- a/artifacts/numble/public/privacy/index.html
++++ b/artifacts/numble/public/privacy/index.html
+@@ -24,15 +24,15 @@
+     <meta property="og:url" content="https://numble.game/privacy/" />
+     <meta property="og:site_name" content="Numble" />
+     <meta property="og:locale" content="en_US" />
+-    <meta property="og:image" content="https://numble.game/opengraph.jpg" />
+-    <meta property="og:image:alt" content="The Numble board: four columns and five rows" />
++    <meta property="og:image" content="https://numble.game/og/privacy.png" />
++    <meta property="og:image:alt" content="Privacy: games and stats stay on your device. An empty Numble board of four columns and five rows." />
+     <meta property="og:image:width" content="1200" />
+     <meta property="og:image:height" content="630" />
+     <meta name="twitter:card" content="summary_large_image" />
+     <meta name="twitter:title" content="Privacy | Numble" />
+     <meta name="twitter:description" content="How Numble handles information: games and statistics stay on your device, and a daily play count is all the game sends us." />
+-    <meta name="twitter:image" content="https://numble.game/opengraph.jpg" />
+-    <meta name="twitter:image:alt" content="The Numble board: four columns and five rows" />
++    <meta name="twitter:image" content="https://numble.game/og/privacy.png" />
++    <meta name="twitter:image:alt" content="Privacy: games and stats stay on your device. An empty Numble board of four columns and five rows." />
+     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+@@ -77,6 +77,90 @@
+         }
+       }
+     </style>
++    <script type="application/ld+json">
++{
++  "@context": "https://schema.org",
++  "@graph": [
++    {
++      "@type": "Organization",
++      "@id": "https://numble.game/#organization",
++      "name": "Numble",
++      "url": "https://numble.game/",
++      "logo": {
++        "@type": "ImageObject",
++        "url": "https://numble.game/icon-512.png",
++        "contentUrl": "https://numble.game/icon-512.png",
++        "width": 512,
++        "height": 512,
++        "caption": "Numble logo"
++      }
++    },
++    {
++      "@type": "WebSite",
++      "@id": "https://numble.game/#website",
++      "name": "Numble",
++      "alternateName": "numble.game",
++      "url": "https://numble.game/",
++      "inLanguage": "en",
++      "publisher": {
++        "@id": "https://numble.game/#organization"
++      }
++    },
++    {
++      "@type": "WebPage",
++      "@id": "https://numble.game/privacy/#webpage",
++      "url": "https://numble.game/privacy/",
++      "name": "Privacy | Numble",
++      "isPartOf": {
++        "@id": "https://numble.game/#website"
++      },
++      "inLanguage": "en",
++      "primaryImageOfPage": {
++        "@id": "https://numble.game/privacy/#primaryimage"
++      },
++      "image": {
++        "@id": "https://numble.game/privacy/#primaryimage"
++      },
++      "breadcrumb": {
++        "@id": "https://numble.game/privacy/#breadcrumb"
++      }
++    },
++    {
++      "@type": "ImageObject",
++      "@id": "https://numble.game/privacy/#primaryimage",
++      "url": "https://numble.game/og/privacy.png",
++      "contentUrl": "https://numble.game/og/privacy.png",
++      "width": 1200,
++      "height": 630,
++      "caption": "Privacy: games and stats stay on your device. An empty Numble board of four columns and five rows.",
++      "creator": {
++        "@type": "Organization",
++        "name": "Hurrell Capital"
++      },
++      "creditText": "Hurrell Capital",
++      "copyrightNotice": "© Hurrell Capital"
++    },
++    {
++      "@type": "BreadcrumbList",
++      "@id": "https://numble.game/privacy/#breadcrumb",
++      "itemListElement": [
++        {
++          "@type": "ListItem",
++          "position": 1,
++          "name": "Numble",
++          "item": "https://numble.game/"
++        },
++        {
++          "@type": "ListItem",
++          "position": 2,
++          "name": "Privacy",
++          "item": "https://numble.game/privacy/"
++        }
++      ]
++    }
++  ]
++}
++    </script>
+   </head>
+   <body>
+     <header><a href="/">NUMBLE</a></header>
+diff --git a/artifacts/numble/public/sitemap.xml b/artifacts/numble/public/sitemap.xml
+index def1c8e..fef98fe 100644
+--- a/artifacts/numble/public/sitemap.xml
++++ b/artifacts/numble/public/sitemap.xml
+@@ -1,17 +1,20 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
++<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/image/1.1">
+   <url>
+     <loc>https://numble.game/</loc>
++    <image:image><image:loc>https://numble.game/opengraph.jpg</image:loc></image:image>
+     <changefreq>daily</changefreq>
+     <priority>1.0</priority>
+   </url>
+   <url>
+     <loc>https://numble.game/unlimited/</loc>
++    <image:image><image:loc>https://numble.game/og/unlimited.png</image:loc></image:image>
+     <changefreq>weekly</changefreq>
+     <priority>0.8</priority>
+   </url>
+   <url>
+     <loc>https://numble.game/privacy/</loc>
++    <image:image><image:loc>https://numble.game/og/privacy.png</image:loc></image:image>
+     <changefreq>yearly</changefreq>
+     <priority>0.3</priority>
+   </url>
+diff --git a/artifacts/numble/src/lib/seo-schema.test.ts b/artifacts/numble/src/lib/seo-schema.test.ts
+new file mode 100644
+index 0000000..2528a44
+--- /dev/null
++++ b/artifacts/numble/src/lib/seo-schema.test.ts
+@@ -0,0 +1,74 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import fs from "node:fs";
++import path from "node:path";
++import { BRAND, SEO_PAGES, SITE, buildGraph, patchUnlimitedHtml, type SeoPage } from "../../unlimited-html.ts";
++
++const root = path.resolve(import.meta.dirname, "../..");
++const read = (f: string) => fs.readFileSync(path.join(root, f), "utf8");
++const pages: Record<SeoPage, string> = {
++  home: read("index.html"),
++  unlimited: patchUnlimitedHtml(read("index.html")),
++  privacy: read("public/privacy/index.html"),
++};
++const BANNED = ["FAQPage", "HowTo", "AggregateRating", "Review", "Product", "Question"];
++
++function ld(html: string) {
++  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
++  assert.equal(blocks.length, 1, "exactly one JSON-LD block");
++  return JSON.parse(blocks[0][1]);
++}
++function meta(html: string, attr: string, key: string) {
++  const m = html.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`));
++  return m ? m[1] : null;
++}
++function dims(file: Buffer): [number, number] {
++  if (file.subarray(1, 4).toString() === "PNG") return [file.readUInt32BE(16), file.readUInt32BE(20)];
++  let i = 2;
++  while (i < file.length) {
++    if (file[i] !== 0xff) { i++; continue; }
++    const marker = file[i + 1];
++    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return [file.readUInt16BE(i + 7), file.readUInt16BE(i + 5)];
++    i += 2 + file.readUInt16BE(i + 2);
++  }
++  throw new Error("no JPEG SOF");
++}
++
++for (const key of Object.keys(SEO_PAGES) as SeoPage[]) {
++  test(`seo: ${key} schema, meta and image agree`, () => {
++    const html = pages[key];
++    const page = SEO_PAGES[key];
++    const data = ld(html);
++    assert.deepEqual(data, buildGraph(key), "JSON-LD matches buildGraph");
++    const graph = data["@graph"] as { "@type": string; [k: string]: unknown }[];
++    for (const t of BANNED) assert.ok(!graph.some((n) => n["@type"] === t), `no ${t}`);
++    const site = graph.find((n) => n["@type"] === "WebSite")!;
++    assert.equal(site.name, BRAND);
++    assert.equal(site.alternateName, "numble.game");
++    assert.equal(meta(html, "property", "og:site_name"), BRAND);
++    const img = `${SITE}${page.image}`;
++    assert.equal(meta(html, "property", "og:image"), img);
++    assert.equal(meta(html, "name", "twitter:image"), img);
++    assert.equal(meta(html, "property", "og:image:width"), "1200");
++    assert.equal(meta(html, "property", "og:image:height"), "630");
++    assert.equal(meta(html, "property", "og:image:alt"), page.alt);
++    assert.equal(meta(html, "name", "twitter:image:alt"), page.alt);
++    assert.equal(meta(html, "name", "twitter:card"), "summary_large_image");
++    const imageObject = graph.find((n) => n["@type"] === "ImageObject" && String(n["@id"]).endsWith("#primaryimage"))!;
++    assert.equal(imageObject.url, img);
++    assert.equal(imageObject.caption, page.alt);
++    assert.equal(graph.find((n) => n["@type"] === "BreadcrumbList") !== undefined, page.crumb !== null);
++    const file = fs.readFileSync(path.join(root, "public", page.image));
++    assert.deepEqual(dims(file), [1200, 630]);
++    assert.ok(file.length < 150_000, `image under 150KB (${file.length})`);
++    assert.ok(file.includes("Hurrell Capital"), "creator/copyright metadata embedded");
++    assert.match(read("public/sitemap.xml"), new RegExp(`<image:loc>${img.replace(/[.]/g, "\\.")}</image:loc>`));
++  });
++}
++
++test("seo: robots.txt does not block images and the IndexNow key file matches its name", () => {
++  assert.doesNotMatch(read("public/robots.txt"), /Disallow:\s*\/(og|opengraph)/i);
++  const keys = fs.readdirSync(path.join(root, "public")).filter((f) => /^[0-9a-f]{32}\.txt$/.test(f));
++  assert.equal(keys.length, 1);
++  assert.equal(read(`public/${keys[0]}`).trim(), keys[0].replace(".txt", ""));
++});
+diff --git a/artifacts/numble/unlimited-html.ts b/artifacts/numble/unlimited-html.ts
+index 7d434fc..28cf48f 100644
+--- a/artifacts/numble/unlimited-html.ts
++++ b/artifacts/numble/unlimited-html.ts
+@@ -9,6 +9,121 @@ export const UNLIMITED_H1 = "Numble Unlimited";
+ export const UNLIMITED_INTRO =
+   "Play as many rounds as you like. A fresh code every round, and your daily streak is left alone.";
+ 
++export const SITE = "https://numble.game";
++export const BRAND = "Numble";
++export const CREATOR = "Hurrell Capital";
++export type SeoPage = "home" | "unlimited" | "privacy";
++
++/** One entry per indexable page: the same facts feed the JSON-LD graph, the og/twitter image tags
++ *  and the checks in src/lib/seo-schema.test.ts. */
++export const SEO_PAGES: Record<SeoPage, { path: string; name: string; image: string; alt: string; crumb: string | null }> = {
++  home: {
++    path: "/",
++    name: "Numble | Daily Number Game",
++    image: "/opengraph.jpg",
++    alt: "The Numble board: four columns and five rows",
++    crumb: null,
++  },
++  unlimited: {
++    path: "/unlimited/",
++    name: UNLIMITED_TITLE,
++    image: "/og/unlimited.png",
++    alt: "Numble Unlimited: play as many rounds as you like. An empty board of four columns and five rows.",
++    crumb: UNLIMITED_H1,
++  },
++  privacy: {
++    path: "/privacy/",
++    name: "Privacy | Numble",
++    image: "/og/privacy.png",
++    alt: "Privacy: games and stats stay on your device. An empty Numble board of four columns and five rows.",
++    crumb: "Privacy",
++  },
++};
++
++const HOME_DESCRIPTION =
++  "A free daily number puzzle. Guess a secret four-digit code in five tries. A new code arrives at midnight, your local time.";
++
++export function buildGraph(key: SeoPage) {
++  const page = SEO_PAGES[key];
++  const url = SITE + page.path;
++  const img = SITE + page.image;
++  const graph: Record<string, unknown>[] = [
++    {
++      "@type": "Organization",
++      "@id": `${SITE}/#organization`,
++      name: BRAND,
++      url: `${SITE}/`,
++      logo: {
++        "@type": "ImageObject",
++        url: `${SITE}/icon-512.png`,
++        contentUrl: `${SITE}/icon-512.png`,
++        width: 512,
++        height: 512,
++        caption: "Numble logo",
++      },
++    },
++    {
++      "@type": "WebSite",
++      "@id": `${SITE}/#website`,
++      name: BRAND,
++      alternateName: "numble.game",
++      url: `${SITE}/`,
++      inLanguage: "en",
++      publisher: { "@id": `${SITE}/#organization` },
++    },
++    {
++      "@type": "WebPage",
++      "@id": `${url}#webpage`,
++      url,
++      name: page.name,
++      isPartOf: { "@id": `${SITE}/#website` },
++      inLanguage: "en",
++      primaryImageOfPage: { "@id": `${url}#primaryimage` },
++      image: { "@id": `${url}#primaryimage` },
++      ...(page.crumb ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
++    },
++    {
++      "@type": "ImageObject",
++      "@id": `${url}#primaryimage`,
++      url: img,
++      contentUrl: img,
++      width: 1200,
++      height: 630,
++      caption: page.alt,
++      creator: { "@type": "Organization", name: CREATOR },
++      creditText: CREATOR,
++      copyrightNotice: `\u00a9 ${CREATOR}`,
++    },
++  ];
++  if (page.crumb) {
++    graph.push({
++      "@type": "BreadcrumbList",
++      "@id": `${url}#breadcrumb`,
++      itemListElement: [
++        { "@type": "ListItem", position: 1, name: BRAND, item: `${SITE}/` },
++        { "@type": "ListItem", position: 2, name: page.crumb, item: url },
++      ],
++    });
++  }
++  if (key !== "privacy") {
++    graph.push({
++      "@type": "WebApplication",
++      "@id": `${url}#webapp`,
++      name: BRAND,
++      url,
++      isPartOf: { "@id": `${SITE}/#website` },
++      applicationCategory: "GameApplication",
++      operatingSystem: "Any",
++      description: key === "unlimited" ? UNLIMITED_DESCRIPTION : HOME_DESCRIPTION,
++    });
++  }
++  return { "@context": "https://schema.org", "@graph": graph };
++}
++
++export function ldBlock(key: SeoPage): string {
++  return `<script type="application/ld+json">\n${JSON.stringify(buildGraph(key), null, 2)}\n    </script>`;
++}
++
+ export function patchUnlimitedHtml(html: string): string {
+   let out = html;
+   out = out.replaceAll("<title>Numble | Daily Number Game</title>", `<title>${UNLIMITED_TITLE}</title>`);
+@@ -29,11 +144,11 @@ export function patchUnlimitedHtml(html: string): string {
+     '<a href="/unlimited/">Numble Unlimited: play as many as you like</a>',
+     '<a href="/">Back to today\'s Numble</a>',
+   );
+-  out = out.replaceAll('"url": "https://numble.game"', '"url": "https://numble.game/unlimited/"');
+-  out = out.replaceAll(
+-    '"description": "A free daily number puzzle. Guess a secret four-digit code in five tries. A new code arrives at midnight, your local time."',
+-    `"description": "${UNLIMITED_DESCRIPTION}"`,
+-  );
++  const home = SEO_PAGES.home;
++  const unl = SEO_PAGES.unlimited;
++  out = out.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => ldBlock("unlimited"));
++  out = out.replaceAll(`content="${SITE}${home.image}"`, `content="${SITE}${unl.image}"`);
++  out = out.replaceAll(`content="${home.alt}"`, `content="${unl.alt}"`);
+   return out;
+ }
+ 
